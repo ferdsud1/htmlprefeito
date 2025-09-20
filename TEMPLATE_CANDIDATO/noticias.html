@@ -1,0 +1,189 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Site Político - Notícias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arsenal&family=Roboto&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arsenal', sans-serif;
+    }
+
+    body {
+      background-color: #f9f9f9;
+      color: #222;
+    }
+
+    .menu {
+      height: 100px;
+      background-color: #112244;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+    }
+
+    .menu img {
+      height: 90px;
+      border-radius: 25px;
+      margin-right: 50px;
+    }
+
+    .menu ul {
+      display: flex;
+      list-style: none;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .menu li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.2rem;
+      transition: color 0.3s, border-bottom 0.3s;
+padding-bottom: 5px;
+    }
+
+    .menu li a:hover,
+    .menu li a#atual {
+      color: #FF7B00;
+      border-bottom: 3px solid #FF7B00;
+    }
+
+    main.noticias {
+      max-width: 900px;
+      margin: 40px auto;
+      position: relative;
+      overflow: hidden;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+    }
+
+    .slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .slide.ativo {
+      display: flex;
+    }
+
+    .slide img {
+      width: 90%;
+      border-radius: 50px;
+      margin-bottom: 5px;
+    }
+
+    .slide figcaption {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .slide h3 {
+      font-size: 1.3rem;
+      color: #112244;
+    }
+
+    /* Setas */
+    .seta {
+      font-size: 3rem;
+      background: none;
+      border: none;
+      color: #FF7B00;
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      user-select: none;
+      z-index: 10;
+      transition: color 0.3s;
+    }
+
+    .seta:hover {
+      color: #cc6600;
+    }
+
+    .seta.esquerda {
+      left: 10px;
+    }
+
+    .seta.direita {
+      right: 10px;
+    }
+  </style>
+</head>
+<body>
+ <section class="menu">
+    <img src="assets/images.jpg" alt="Logo" />
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="noticias.html" id="atual">Notícias</a></li>
+      <li><a href="emendas.html">Emendas</a></li>
+      <li><a href="biografia.html">Biografia</a></li>
+    </ul>
+  </section>
+
+  <main class="noticias">
+    <button class="seta esquerda" onclick="mudarSlide(-1)">‹</button>
+    <button class="seta direita" onclick="mudarSlide(1)">›</button>
+
+    <section class="slide ativo">
+      <figure>
+        <img src="assets/imagem-do-whatsapp-de-2025-01-31-as-17-37-57_3024a477-t4cahla1zz35.webp" alt="Notícia 1" />
+        <figcaption>Fonte: Abril.com</figcaption>
+      </figure>
+      <a href="https://veja.abril.com.br/politica/queimado-com-operacao-da-pf-rodrigo-manga-ganha-seguidores-e-mantem-planos-para-2026/" target="_blank" rel="noopener noreferrer">
+        <h3>Queimado com operação da PF, Rodrigo Manga ganha seguidores e mantém planos para 2026 </h3>
+      </a>
+    </section>
+
+    <section class="slide">
+      <figure>
+        <img src="assets/manga-2-.jpg" alt= />
+        <figcaption>Fonte: G1</figcaption>
+      </figure>
+      <a href="https://g1.globo.com/sp/sorocaba-jundiai/noticia/2025/04/16/100-dias-governo-entrevista-prefeito-sorocaba-rodrigo-manga.ghtml" target="_blank" rel="noopener noreferrer">
+        <h3>100 dias de governo: prefeito de Sorocaba garante que famílias sorteadas em programa de casas populares lançado há 4 anos receberão chaves até o fim de 2026</h3>
+      </a>
+    </section>
+<section class="slide">
+      <figure>
+        <img src="assets/NIPVTNNMPFD55CVPYFHDZKDTFY.avif" alt="Notícia 3" />
+        <figcaption>Fonte: R7 São Paulo</figcaption>
+      </figure>
+      <a href="https://noticias.r7.com/sao-paulo/manga-se-destaca-em-cenarios-sem-tarcisio-e-cresce-nas-pesquisas-para-o-governo-de-sp-14022025/" target="_blank" rel="noopener noreferrer">
+        <h3>Manga se destaca em cenários sem Tarcísio e cresce nas pesquisas para o governo de SP</h3>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p style="text-align:center; padding: 15px 0; color:#666;">© 2025 Seu Site Político</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let slideAtual = 0;
+      const slides = document.querySelectorAll('.slide');
+
+      window.mudarSlide = function(direcao) {
+        slides[slideAtual].classList.remove('ativo');
+        slideAtual = (slideAtual + direcao + slides.length) % slides.length;
+        slides[slideAtual].classList.add('ativo');
+      }
+    });
+  </script>
+
+</body>
+</html>
